@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}MongoDB | ЛР3 Облік ПММ{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>MongoDB-запити</h1>
+    <p>Приклади операцій з методичних вказівок, виконані через PyMongo.</p>
+</section>
+
+<section class="panel">
+    <h2>Статистика</h2>
+    <table class="compact-table">
+        <tbody>
+            <tr>
+                <th>count_documents fuel_items</th>
+                <td>{{ stats.fuel_count }}</td>
+            </tr>
+            <tr>
+                <th>count_documents issue_records</th>
+                <td>{{ stats.issue_count }}</td>
+            </tr>
+            <tr>
+                <th>distinct supplier</th>
+                <td>{{ stats.suppliers|join(", ") }}</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="panel table-panel">
+    <h2>Фільтр: залишок менше 1000 л</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ПММ</th>
+                <th>Тип</th>
+                <th>Залишок, л</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fuel in stats.low_stock %}
+            <tr>
+                <td>{{ fuel.id }}</td>
+                <td>{{ fuel.name }}</td>
+                <td>{{ fuel.fuel_type.name }}</td>
+                <td>{{ fuel.quantity_liters }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section class="panel table-panel">
+    <h2>Проекція: тільки назва і залишок</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ПММ</th>
+                <th>Залишок, л</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fuel in stats.projection %}
+            <tr>
+                <td>{{ fuel.id }}</td>
+                <td>{{ fuel.name }}</td>
+                <td>{{ fuel.quantity_liters }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

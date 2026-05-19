@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Головна | ЛР3 Облік ПММ{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Лабораторна робота 3</h1>
+    <p>Предметна галузь: інформаційна система обліку пально-мастильних матеріалів.</p>
+</section>
+
+<section class="panel">
+    <h2>Що змінено для MongoDB</h2>
+    <table class="compact-table">
+        <tbody>
+            <tr>
+                <th>База даних</th>
+                <td>Дані зберігаються у MongoDB у колекціях users, fuel_types, fuel_items, issue_records.</td>
+            </tr>
+            <tr>
+                <th>Драйвер</th>
+                <td>Для роботи з базою використовується бібліотека <code>pymongo</code>.</td>
+            </tr>
+            <tr>
+                <th>Ідентифікатори</th>
+                <td>Документи мають MongoDB поле <code>_id</code>, а в інтерфейсі воно показується як рядковий ID.</td>
+            </tr>
+            <tr>
+                <th>CRUD</th>
+                <td>Створення, перегляд, редагування і видалення FuelItem виконуються через методи MongoDB.</td>
+            </tr>
+            <tr>
+                <th>Ролі</th>
+                <td>admin керує ПММ, user оформлює видачу.</td>
+            </tr>
+            <tr>
+                <th>Mongo-запити</th>
+                <td>Окрема сторінка <a href="/mongo">/mongo</a> показує count, distinct, фільтр і проекцію.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="panel">
+    <h2>Перевірка ролей</h2>
+    <p>Демо-акаунти: <strong>admin / admin123</strong>, <strong>operator / user123</strong>.</p>
+    <div class="actions">
+        <a class="primary-btn" href="/login">Увійти</a>
+        <a class="secondary-btn" href="/fuels">Склад ПММ</a>
+        <a class="secondary-btn" href="/fuel-types">Типи ПММ</a>
+        <a class="secondary-btn" href="/mongo">MongoDB-запити</a>
+        {% if current_user %}
+        <a class="secondary-btn" href="/issues">Журнал операцій</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Поточні дані з БД</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ПММ</th>
+                <th>Тип</th>
+                <th>Залишок, л</th>
+                <th>Дія</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fuel in fuels %}
+            <tr>
+                <td>{{ fuel.id }}</td>
+                <td>{{ fuel.name }}</td>
+                <td>{{ fuel.fuel_type.name }}</td>
+                <td>{{ fuel.quantity_liters }}</td>
+                <td><a href="/fuels/{{ fuel.id }}">Відкрити</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

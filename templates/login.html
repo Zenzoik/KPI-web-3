@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Вхід | ЛР3 Облік ПММ{% endblock %}
+
+{% block content %}
+<section class="form-wrapper narrow">
+    <div class="panel">
+        <h1>Вхід у систему</h1>
+        <p>Адміністратор керує документами FuelItem. Оператор оформлює IssueRecord.</p>
+        <table class="compact-table">
+            <tbody>
+                <tr>
+                    <th>admin</th>
+                    <td>admin123</td>
+                </tr>
+                <tr>
+                    <th>operator</th>
+                    <td>user123</td>
+                </tr>
+            </tbody>
+        </table>
+        <form class="stack-form" action="/login" method="post">
+            <label>
+                Логін
+                <input type="text" name="username" placeholder="admin" required>
+            </label>
+            <label>
+                Пароль
+                <input type="password" name="password" placeholder="admin123" required>
+            </label>
+            <button type="submit" class="primary-btn">Увійти</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
