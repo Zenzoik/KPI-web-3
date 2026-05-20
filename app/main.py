@@ -6,7 +6,6 @@ from datetime import datetime
 from bson import ObjectId
 from bson.errors import InvalidId
 from fastapi import Depends, FastAPI, Form, HTTPException, Request, Response, status
-from fastapi.openapi.utils import get_openapi
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -150,39 +149,9 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(
-    title="Fuel Accounting System MongoDB",
-    description="RESTful application for accounting fuel and lubricants with MongoDB and PyMongo.",
-    version="3.0.0",
-    docs_url="/docs/fuel",
-    redoc_url="/docs/reference",
-    openapi_url="/api/openapi.json",
-    swagger_ui_parameters={"defaultModelsExpandDepth": -1, "docExpansion": "list"},
-    lifespan=lifespan,
-)
+app = FastAPI(title="Облік ПММ (MongoDB)", version="3.0.0", lifespan=lifespan)
 app.add_middleware(SessionMiddleware, secret_key="change-this-secret-in-production")
 app.mount("/static", StaticFiles(directory="static"), name="static")
-
-
-def custom_openapi():
-    if app.openapi_schema:
-        return app.openapi_schema
-    schema = get_openapi(
-        title="Fuel Accounting MongoDB API",
-        version="3.0.0",
-        description=(
-            "API for an information system 'Fuel and Lubricants Accounting'. "
-            "Data is stored in MongoDB collections and accessed through PyMongo."
-        ),
-        routes=app.routes,
-    )
-    schema["info"]["contact"] = {"name": "KPI Lab Demo"}
-    schema["servers"] = [{"url": "http://127.0.0.1:8000", "description": "Local server"}]
-    app.openapi_schema = schema
-    return app.openapi_schema
-
-
-app.openapi = custom_openapi
 
 
 def template_context(request: Request, db: Database, **context):
